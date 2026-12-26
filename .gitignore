@@ -1,0 +1,11 @@
+# Python bytecode and cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Portfolio export may contain user-created data
+portfolio.csv

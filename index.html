@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Portfolio Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/portfolio.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">CodeAlpha Python Internship</p>
+      <h1>Stock Portfolio Tracker</h1>
+      <p class="subtitle">Add sample stock holdings and see their combined value.</p>
+    </header>
+
+    <p class="notice">
+      Sample hardcoded prices only — these are not live market prices.
+    </p>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a stock</h2>
+      <form id="stock-form">
+        <div class="form-grid">
+          <label>
+            Stock
+            <select id="symbol" name="symbol" required></select>
+          </label>
+          <label>
+            Quantity
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              required
+            >
+          </label>
+          <button type="submit" id="add-button">Add to portfolio</button>
+        </div>
+      </form>
+      <p id="status" class="status" aria-live="polite">Loading stocks...</p>
+    </section>
+
+    <section class="panel" aria-labelledby="portfolio-heading">
+      <div class="portfolio-heading">
+        <h2 id="portfolio-heading">Your portfolio</h2>
+        <div class="actions">
+          <button type="button" id="save-button" class="secondary-button" disabled>
+            Save CSV
+          </button>
+          <button type="button" id="clear-button" class="text-button" disabled>
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Stock name</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Total value</th>
+            </tr>
+          </thead>
+          <tbody id="holdings"></tbody>
+        </table>
+      </div>
+
+      <p class="portfolio-total">
+        Overall investment <strong id="overall-total">$0.00</strong>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
